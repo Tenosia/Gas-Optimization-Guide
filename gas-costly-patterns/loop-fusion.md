@@ -2,8 +2,11 @@
 
 Occasionally in smart contracts, you may find that there are two loops with the same parameters. In the case that the loop parameters are the same, they should be combined if possible.
 
-```
- function loopFusion(uint x, uint y) public pure returns(uint) {
+```solidity
+pragma solidity ^0.8.0;
+
+// ❌ Bad: Two separate loops with same iteration count
+function loopFusion(uint x, uint y) public pure returns(uint) {
   for(uint i = 0; i < 100; i++) {
     x += 1;
   }
@@ -16,8 +19,11 @@ Occasionally in smart contracts, you may find that there are two loops with the 
 
 Should be re-written as:
 
-```
- function lessExpensiveLoopFusion(uint x, uint y) public pure returns(uint) {
+```solidity
+pragma solidity ^0.8.0;
+
+// ✅ Good: Combined into single loop
+function lessExpensiveLoopFusion(uint x, uint y) public pure returns(uint) {
   for(uint i = 0; i < 100; i++) {
     x += 1;
     y += 1;
