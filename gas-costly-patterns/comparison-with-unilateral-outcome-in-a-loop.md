@@ -4,8 +4,10 @@ When a comparison is executed in each iteration of a loop but the result is the 
 
 For example, the following:
 
-```
-function unilateralOutcome(uint x) public returns(uint) {
+```solidity
+pragma solidity ^0.8.0;
+
+function unilateralOutcome(uint x) public pure returns(uint) {
   uint sum = 0;
   for(uint i = 0; i <= 100; i++) {
     if(x > 1) {
@@ -18,8 +20,10 @@ function unilateralOutcome(uint x) public returns(uint) {
 
 Should be re-written as:
 
-```
-function noUnilateralOutcome(uint x) public returns(uint) {
+```solidity
+pragma solidity ^0.8.0;
+
+function noUnilateralOutcome(uint x) public pure returns(uint) {
   uint sum = 0;
   bool increment = x > 1;
   for(uint i = 0; i <= 100; i++) {
